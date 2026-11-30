@@ -2,31 +2,31 @@
   "schema": 1,
   "platform": "android",
   "channel": "stable",
-  "build": 98,
-  "version": "1.0.48",
+  "build": 99,
+  "version": "1.0.49",
   "minSdk": 23,
-  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.48/SubVost-VPN-Android-1.0.48.apk",
-  "size": 104092826,
-  "sha256": "95892f2c02cecefa62fc8fa9fae86f76d0f97e29be3e41b62d985b6a896be421",
+  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.49/SubVost-VPN-Android-1.0.49.apk",
+  "size": 104103610,
+  "sha256": "02ee6f64fea1f4b1f5b39bce82b669ce48b5136cad5f23396da866640f155657",
   "notes": {
-    "ru": "Стабильнее подключение в сложных сетях и при смене сети во время подключения. Меньше расход батареи, пока сервер недоступен. Обход белых списков включается быстрее и надёжнее. Приложение можно запускать на Android TV. Журнал для поддержки стал подробнее. Поддерживается системная настройка «Постоянный VPN»; локация меняется надёжно, даже если сразу свернуть приложение.",
-    "en": "More stable connections on difficult networks and when the network changes while connecting. Less battery drain while the server is unreachable. The allowlist bypass starts faster and more reliably. The app can now be launched on Android TV. A more detailed log for support. The system Always-on VPN setting is supported; the location changes reliably even if you minimize the app right away."
+    "ru": "Стабильнее подключение в сложных сетях и при смене сети во время подключения. Меньше расход батареи, пока сервер недоступен. Обход белых списков включается быстрее и надёжнее. Приложение можно запускать на Android TV. Журнал для поддержки стал подробнее. Поддерживается системная настройка «Постоянный VPN»; локация меняется надёжно, даже если сразу свернуть приложение. Улучшена защита соединения при переподключении и смене локации.",
+    "en": "More stable connections on difficult networks and when the network changes while connecting. Less battery drain while the server is unreachable. The allowlist bypass starts faster and more reliably. The app can now be launched on Android TV. A more detailed log for support. The system Always-on VPN setting is supported; the location changes reliably even if you minimize the app right away. Improved connection protection while reconnecting and changing location."
   },
   "variants": {
     "arm64-v8a": {
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.48/SubVost-VPN-Android-1.0.48-arm64-v8a.apk",
-      "sha256": "512d404b81c3a12cf87899fd298527ecf01f384ebaf839c76209bdcb5846d687",
-      "size": 45111149
+      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.49/SubVost-VPN-Android-1.0.49-arm64-v8a.apk",
+      "sha256": "cbade2f6dc44435cc4b821d5df6fb53743d5010bde30d845d5010c219bac1ebe",
+      "size": 45121924
     },
     "armeabi-v7a": {
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.48/SubVost-VPN-Android-1.0.48-armeabi-v7a.apk",
-      "sha256": "6637e6161a2383562aaffb330d0e48a7bc4c46bbe831d547030950212c2459bd",
-      "size": 35895698
+      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.49/SubVost-VPN-Android-1.0.49-armeabi-v7a.apk",
+      "sha256": "a814e4f5ee02e53e4aeffabaf09a90c7276144ade6dfd70e5d42e5816cb899c1",
+      "size": 35906473
     },
     "x86_64": {
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.48/SubVost-VPN-Android-1.0.48-x86-64.apk",
-      "sha256": "5af543c647072845cf5ae346ae659c0655fe3c6eb4365ebbec7c8f9cb76cebe2",
-      "size": 38385382
+      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.49/SubVost-VPN-Android-1.0.49-x86-64.apk",
+      "sha256": "dabbd2bf83f2cb1790e06b3b49b732cdb9456ebd86d674582f5ca3c04f67a584",
+      "size": 38396153
     }
   }
 }
