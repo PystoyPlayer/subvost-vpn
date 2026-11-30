@@ -119,7 +119,7 @@ class SiteTests(unittest.TestCase):
         minimal = dict(schema=1, platform='ios', channel='testing', build=139, version='1.0.0')
         site.validate_ios_feed(json.dumps(minimal).encode())
         for key, value in [('platform','android'),('schema',2),('channel','legacy'),('build',0),('build',True),
-                           ('build',10000000),('build','139'),('build',139.0),('version','1.0.0.0'),
+                           ('build',10000000),('build','139'),('build',139.0),('version','1.0.0.256'),
                            ('version','broken'),('version',100),('minBuild',-1),('minBuild',True),
                            ('critical','true'),('notes','text'),('notes',{'ru':7}),
                            ('testflight','https://testflight.apple.com/join/Example7'),
