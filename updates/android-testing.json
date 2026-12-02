@@ -2,31 +2,31 @@
   "schema": 1,
   "platform": "android",
   "channel": "stable",
-  "build": 100,
-  "version": "1.0.50",
+  "build": 101,
+  "version": "1.0.51",
   "minSdk": 23,
-  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.50/SubVost-VPN-Android-1.0.50.apk",
-  "size": 104139652,
-  "sha256": "dfd746c6a56af69c5a95627da7ddc5f42289686a22bb82b6908831030002bac4",
+  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.51/SubVost-VPN-Android-1.0.51.apk",
+  "size": 104140256,
+  "sha256": "49ef37a8763c5981e844d2527187f54203bef8f14a312cdf70664eea86acd2fc",
   "notes": {
-    "ru": "Повышена надёжность подключения и обновлена защита соединения.",
-    "en": "Improved connection reliability and updated connection protection."
+    "ru": "Исправлен повышенный расход батареи после переключения между Wi-Fi и мобильной сетью.",
+    "en": "Fixed high battery usage after switching between Wi-Fi and mobile data."
   },
   "variants": {
     "arm64-v8a": {
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.50/SubVost-VPN-Android-1.0.50-arm64-v8a.apk",
-      "sha256": "471f32ace75d38578b5e9fcadf3c77d7049d058654b8fb64d60b6c89d6d0731d",
-      "size": 45157961
+      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.51/SubVost-VPN-Android-1.0.51-arm64-v8a.apk",
+      "sha256": "a39800a7a08ab26cc0c58c87790d396b6ff82b2acb77df79b8bff4f685da2162",
+      "size": 45158569
     },
     "armeabi-v7a": {
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.50/SubVost-VPN-Android-1.0.50-armeabi-v7a.apk",
-      "sha256": "630111e3df8677c7350f546bd551177bdce8fb4adef786d68ad4796177df5273",
-      "size": 35916552
+      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.51/SubVost-VPN-Android-1.0.51-armeabi-v7a.apk",
+      "sha256": "45e3f08adc1e0cc9d64a27f97e7d5fa49df37df656faca6507b0b21c2ddf38da",
+      "size": 35917155
     },
     "x86_64": {
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.50/SubVost-VPN-Android-1.0.50-x86-64.apk",
-      "sha256": "1a98ff4d55df9b91c915c95e339cf21024a11766452261dbc8ead66e78850f4e",
-      "size": 38406233
+      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.51/SubVost-VPN-Android-1.0.51-x86-64.apk",
+      "sha256": "cb97d8e7b201a7f0deb21882369353da36f4fc1c6352aba1dd67e4978fa9a2c0",
+      "size": 38406833
     }
   }
 }
