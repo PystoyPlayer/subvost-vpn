@@ -2,13 +2,13 @@
   "schema": 1,
   "platform": "ios",
   "channel": "testing",
-  "build": 145,
+  "build": 146,
   "version": "1.0.0",
   "minBuild": 0,
   "critical": false,
   "notes": {
-    "ru": "Исправлено добавление подписки.",
-    "en": "Исправлено добавление подписки."
+    "ru": "Исправлено обновление подписки.",
+    "en": "Fixed subscription refresh."
   },
   "testflight": "https://testflight.apple.com/join/XPHxBArP"
 }
