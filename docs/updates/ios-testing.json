@@ -2,13 +2,13 @@
   "schema": 1,
   "platform": "ios",
   "channel": "testing",
-  "build": 145,
+  "build": 146,
   "version": "1.0.0",
   "minBuild": 0,
   "critical": false,
   "notes": {
-    "ru": "Исправлено добавление подписки.",
-    "en": "Исправлено добавление подписки."
+    "ru": "Проверка обновлений при запуске и после возврата в приложение стала надёжнее.",
+    "en": "Update checks are more reliable when you open or return to the app."
   },
   "testflight": "https://testflight.apple.com/join/XPHxBArP"
 }
