@@ -1,88 +1,88 @@
 {
   "releases": [
     {
-      "tag_name": "linux-v1.0.16",
+      "tag_name": "linux-v1.0.17",
       "draft": false,
       "prerelease": false,
-      "published_at": "2026-12-03T00:05:24Z",
+      "published_at": "2026-12-07T01:38:36Z",
       "assets": [
         {
           "name": "SHA256SUMS.txt",
           "size": 1267,
-          "digest": "sha256:167d6e5887e0540e67d6ad037ce3a6c594fa446c8948c7d802f331dee7ac338c",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SHA256SUMS.txt"
+          "digest": "sha256:44efbfdf8f13dd1bafab938ffd2d3b39381cc327626aea5d3c21cb5c555bbd09",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SHA256SUMS.txt"
         },
         {
-          "name": "SubVost-VPN-Linux-1.0.16-MPL-source-offer.tar.gz",
+          "name": "SubVost-VPN-Linux-1.0.17-MPL-source-offer.tar.gz",
           "size": 23095,
-          "digest": "sha256:0e69073ca8a68b1482a1436b58951032fd7f057946a2c290f024b3ea09701648",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-1.0.16-MPL-source-offer.tar.gz"
+          "digest": "sha256:cf63140bf6c2c20257ee5d268d3f6d684b5aee4d47a62e9757b9a1b58c48e215",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-1.0.17-MPL-source-offer.tar.gz"
         },
         {
-          "name": "SubVost-VPN-Linux-1.0.16-manifest.json",
+          "name": "SubVost-VPN-Linux-1.0.17-manifest.json",
           "size": 4866,
-          "digest": "sha256:1b6f2bf569212045f46179dfef66bbdc770ecd142c8c5587973b70dcc707290d",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-1.0.16-manifest.json"
+          "digest": "sha256:a39644552284011e2665ddaf92623b42fa0277f53426c64a0d76e4738369c347",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-1.0.17-manifest.json"
         },
         {
-          "name": "SubVost-VPN-Linux-arm64-1.0.16.AppImage",
-          "size": 82528776,
-          "digest": "sha256:ddfb1ee3d78a1626256cc4aba2cc8bdae7d94d49a4990b994cfda6d7c0a6591d",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-arm64-1.0.16.AppImage"
+          "name": "SubVost-VPN-Linux-arm64-1.0.17.AppImage",
+          "size": 82545160,
+          "digest": "sha256:5f63e075c220e769df2b6374b481da3c5ddcdeaa87d7897dc79431a32d798227",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-arm64-1.0.17.AppImage"
         },
         {
-          "name": "SubVost-VPN-Linux-arm64-1.0.16.deb",
-          "size": 62099408,
-          "digest": "sha256:3620a0b993facb19ac1c6c28fa59a19b5884d066f338e0ed2d013ae0b5e7e7a2",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-arm64-1.0.16.deb"
+          "name": "SubVost-VPN-Linux-arm64-1.0.17.deb",
+          "size": 62114400,
+          "digest": "sha256:bb5a686e6bef2fb8d2f31286093e82f696877137d8667d8266d146199042cb53",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-arm64-1.0.17.deb"
         },
         {
-          "name": "SubVost-VPN-Linux-arm64-1.0.16.pkg.tar.zst",
-          "size": 87255550,
-          "digest": "sha256:bf3ef9fdbdc20be864ca7e122ecea917ec5be40037f55b1b61595456604423fd",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-arm64-1.0.16.pkg.tar.zst"
+          "name": "SubVost-VPN-Linux-arm64-1.0.17.pkg.tar.zst",
+          "size": 87267412,
+          "digest": "sha256:f0a367fd73943b8d337164ba695d3524976237ca89f91586861f48f0d399df65",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-arm64-1.0.17.pkg.tar.zst"
         },
         {
-          "name": "SubVost-VPN-Linux-arm64-1.0.16.rpm",
-          "size": 98049003,
-          "digest": "sha256:7147dfe09659e20ebeda213d80b690fb78ff8a8a38e4009db911a8b8f063643a",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-arm64-1.0.16.rpm"
+          "name": "SubVost-VPN-Linux-arm64-1.0.17.rpm",
+          "size": 98063599,
+          "digest": "sha256:f7e6229811f90dee32f169f66a6e0d1a3d38a0acfb0ccad95857a9c51c3fe087",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-arm64-1.0.17.rpm"
         },
         {
-          "name": "SubVost-VPN-Linux-arm64-1.0.16.tar.gz",
-          "size": 97092335,
-          "digest": "sha256:1eb5b301cda081af7f38c33f15ce875c1840280795e9675d87a8bad4644fa3ff",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-arm64-1.0.16.tar.gz"
+          "name": "SubVost-VPN-Linux-arm64-1.0.17.tar.gz",
+          "size": 97103475,
+          "digest": "sha256:63a5e4ea0da35e2babf3ff9e32738f01a1ac7f98478987c5345918db9ee4c766",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-arm64-1.0.17.tar.gz"
         },
         {
-          "name": "SubVost-VPN-Linux-x86_64-1.0.16.AppImage",
-          "size": 87099896,
-          "digest": "sha256:d8d4ebb3be5e3a4fde7e745676935bb017d32f4dbde7b100fb51b198674662c7",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-x86_64-1.0.16.AppImage"
+          "name": "SubVost-VPN-Linux-x86_64-1.0.17.AppImage",
+          "size": 87120376,
+          "digest": "sha256:8e9df2bdd2fa8b5e2b1475400adbb2363787543d290e7ab6aebe787936cd00fe",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-x86_64-1.0.17.AppImage"
         },
         {
-          "name": "SubVost-VPN-Linux-x86_64-1.0.16.deb",
-          "size": 68138304,
-          "digest": "sha256:3bacd11da1f262b925c413d69091c2318e6143db9ece422e77fd87eb7a9fc1a5",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-x86_64-1.0.16.deb"
+          "name": "SubVost-VPN-Linux-x86_64-1.0.17.deb",
+          "size": 68142984,
+          "digest": "sha256:b31160ba4d20f3c216b7534bc9476ae6adc0ed6587a2739ed354b33efe0f24d0",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-x86_64-1.0.17.deb"
         },
         {
-          "name": "SubVost-VPN-Linux-x86_64-1.0.16.pkg.tar.zst",
-          "size": 91466399,
-          "digest": "sha256:e9e2e22e12e67802af5f9290e0851c922f59e06b59fe6788ac9fb22ac1ef823d",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-x86_64-1.0.16.pkg.tar.zst"
+          "name": "SubVost-VPN-Linux-x86_64-1.0.17.pkg.tar.zst",
+          "size": 91492865,
+          "digest": "sha256:86c5be7a11c253058e9ca9c66817fa9ed1af05939eebd178a7efcd3d75beac4e",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-x86_64-1.0.17.pkg.tar.zst"
         },
         {
-          "name": "SubVost-VPN-Linux-x86_64-1.0.16.rpm",
-          "size": 102595055,
-          "digest": "sha256:8c83d4355e36965bdaed1e16d605e06742b23b19f5a8d6184a62eaf42f5df939",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-x86_64-1.0.16.rpm"
+          "name": "SubVost-VPN-Linux-x86_64-1.0.17.rpm",
+          "size": 102615303,
+          "digest": "sha256:1b280068fd2b61564172043bbe21b8167b31a62a4fadda131cf5081cb615863a",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-x86_64-1.0.17.rpm"
         },
         {
-          "name": "SubVost-VPN-Linux-x86_64-1.0.16.tar.gz",
-          "size": 101633729,
-          "digest": "sha256:aacd95a18969738e3dd00a551cd4aa757c22dc3acb5a8d3ba4504a4071efdc7d",
-          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.16/SubVost-VPN-Linux-x86_64-1.0.16.tar.gz"
+          "name": "SubVost-VPN-Linux-x86_64-1.0.17.tar.gz",
+          "size": 101673221,
+          "digest": "sha256:877b11924d446608949b624f459bd1fad4ca9eeb55718c116d84cec67057d038",
+          "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/linux-v1.0.17/SubVost-VPN-Linux-x86_64-1.0.17.tar.gz"
         }
       ]
     },

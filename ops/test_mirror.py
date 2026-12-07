@@ -40,7 +40,7 @@ class MirrorTests(unittest.TestCase):
         for arch in ('arm64', 'x86_64'):
             self.assertTrue(aliases[f'SubVost-VPN-macOS-{arch}.dmg']['url'].endswith('-1.0.21.dmg'))
         for arch in ('arm64', 'x86_64'):
-            self.assertTrue(aliases[f'SubVost-VPN-Linux-{arch}.deb']['url'].endswith('-1.0.16.deb'))
+            self.assertTrue(aliases[f'SubVost-VPN-Linux-{arch}.deb']['url'].endswith('-1.0.17.deb'))
         self.assertEqual(aliases, m.select_aliases(list(reversed(self.alias_assets()))))
 
     def test_alias_publication_resolves_exact_bytes_and_is_idempotent(self):
