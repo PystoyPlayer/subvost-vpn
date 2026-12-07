@@ -2,13 +2,13 @@
   "schema": 1,
   "platform": "ios",
   "channel": "testing",
-  "build": 146,
+  "build": 172,
   "version": "1.0.0",
   "minBuild": 0,
   "critical": false,
   "notes": {
-    "ru": "Проверка обновлений при запуске и после возврата в приложение стала надёжнее.",
-    "en": "Update checks are more reliable when you open or return to the app."
+    "ru": "Если переключатель «Обход белых списков» включён, пока этот режим временно недоступен, приложение само подключается обычным способом.",
+    "en": "If the Allowlist bypass switch is on while that mode is temporarily unavailable, the app now connects in regular mode on its own."
   },
   "testflight": "https://testflight.apple.com/join/XPHxBArP"
 }
