@@ -2,7 +2,7 @@
 export const REPOSITORY = 'PystoyPlayer/subvost-vpn';
 export const RELEASES_URL = `https://github.com/${REPOSITORY}/releases`;
 // Explicitly qualified publication ceiling; future diagnostic releases remain excluded.
-export const WINDOWS_RELEASE_CEILING = '1.0.11';
+export const WINDOWS_RELEASE_CEILING = '1.0.12';
 // Only the promoted helper successor may replace the working beta. Withdrawn
 // NE builds must NEVER become a fallback when a newer asset is missing.
 export const MACOS_RELEASE_CEILING = '1.0.21';
@@ -12,28 +12,28 @@ export const WITHDRAWN_MACOS_VERSIONS = new Set(['1.0.0', '1.0.1', '1.0.2', '1.0
 // may lag its static UI. Advertise the public asset without claiming a local
 // mirror exists: mirror.mjs still requires an exact manifest/hash match.
 const PUBLISHED_WINDOWS = {
-  "tag_name": "windows-v1.0.11",
+  "tag_name": "windows-v1.0.12",
   "draft": false,
   "prerelease": false,
-  "published_at": "2026-12-01T16:09:09Z",
+  "published_at": "2026-12-08T21:34:34Z",
   "assets": [
     {
-      "name": "SubVost-VPN-1.0.11-Windows-arm64-Setup.exe",
-      "size": 73298108,
-      "digest": "sha256:abc56166a04e8e54714f8dd84e6327577fed4448a2c316f4774df108a9858e0f",
-      "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.11/SubVost-VPN-1.0.11-Windows-arm64-Setup.exe"
+      "name": "SubVost-VPN-1.0.12-Windows-arm64-Setup.exe",
+      "size": 73335797,
+      "digest": "sha256:357807df6ac4dd34d93f497886b59070730e8d09c7d22ab52e820b5100e63a73",
+      "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.12/SubVost-VPN-1.0.12-Windows-arm64-Setup.exe"
     },
     {
-      "name": "SubVost-VPN-1.0.11-Windows-x64-Setup.exe",
-      "size": 84711682,
-      "digest": "sha256:60696bfc994650b4c2470a5e76186a4f327a4e62b5e30c914eecdabde25b688e",
-      "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.11/SubVost-VPN-1.0.11-Windows-x64-Setup.exe"
+      "name": "SubVost-VPN-1.0.12-Windows-x64-Setup.exe",
+      "size": 84723887,
+      "digest": "sha256:59cdf2085a948d3e3f5cbfea30c044d226cd9d4f95090fe1dca1f1361f6216f5",
+      "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.12/SubVost-VPN-1.0.12-Windows-x64-Setup.exe"
     },
     {
-      "name": "SubVost-VPN-1.0.11-Windows-x86-Setup.exe",
-      "size": 79872695,
-      "digest": "sha256:567a16677e10741a3a45933bf325126ce725afb3948e999adab1e39fe2e22651",
-      "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.11/SubVost-VPN-1.0.11-Windows-x86-Setup.exe"
+      "name": "SubVost-VPN-1.0.12-Windows-x86-Setup.exe",
+      "size": 79884688,
+      "digest": "sha256:31449c18f846d3e5415ada926292ec7e6dbd1b7557925fce36eb636a1d78db9f",
+      "browser_download_url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.12/SubVost-VPN-1.0.12-Windows-x86-Setup.exe"
     }
   ]
 };

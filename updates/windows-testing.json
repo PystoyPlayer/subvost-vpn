@@ -2,33 +2,33 @@
   "schema": 1,
   "platform": "windows",
   "channel": "stable",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "keyId": "subvost-p256-20261005",
   "notes": {
-    "ru": "Исправлена защита DNS: запросы больше не уходят мимо VPN, когда компьютер выходит из сна или подключение восстанавливается после обрыва. При смене сети приложение переподключается само.",
-    "en": "Fixed DNS protection: requests no longer bypass the VPN when the computer wakes from sleep or while the connection is being restored after a drop. The app now reconnects on its own when the network changes."
+    "ru": "Установщик больше не останавливается из-за нестандартных прав на системном диске. Защита DNS включается надёжнее. Улучшены обновление системного компонента и восстановление подключения. Проверка обновлений при открытии приложения стала надёжнее.",
+    "en": "The installer no longer stops because of non-standard permissions on the system drive. DNS protection turns on more reliably. Improved system component updates and connection recovery. Update checks are more reliable when opening the app."
   },
   "assets": [
     {
       "rid": "win-arm64",
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.11/SubVost-VPN-1.0.11-Windows-arm64-Setup.exe",
-      "size": 73298108,
-      "sha256": "abc56166a04e8e54714f8dd84e6327577fed4448a2c316f4774df108a9858e0f",
-      "signature": "MEUCIQCXrgkLxj/kf9xDkD0pf1g8GWoKx2zogCy2/AywtkJ21gIgRzOAqZ95v9HSAdfLPwqvbeqmYFqQpG1FVyoTyA0TkrE="
+      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.12/SubVost-VPN-1.0.12-Windows-arm64-Setup.exe",
+      "size": 73335797,
+      "sha256": "357807df6ac4dd34d93f497886b59070730e8d09c7d22ab52e820b5100e63a73",
+      "signature": "MEQCIFMtTsZs3nToKFJp+VJ/PBvGU87C+tDk0pplDlrQMYqTAiA/dSgcJdqBx2wMjjiHHuI0gBX/+ybROXhhwLs7b/M67g=="
     },
     {
       "rid": "win-x64",
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.11/SubVost-VPN-1.0.11-Windows-x64-Setup.exe",
-      "size": 84711682,
-      "sha256": "60696bfc994650b4c2470a5e76186a4f327a4e62b5e30c914eecdabde25b688e",
-      "signature": "MEUCIQDzljyjUnA5Q7WeTi3gLtDBADXdRPbMbm9fyPNa9ENJFwIgbfGcgDCpqgkrh0wOmNj2R32oEnl4uDuMnLguN8/4MFI="
+      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.12/SubVost-VPN-1.0.12-Windows-x64-Setup.exe",
+      "size": 84723887,
+      "sha256": "59cdf2085a948d3e3f5cbfea30c044d226cd9d4f95090fe1dca1f1361f6216f5",
+      "signature": "MEUCIQDM1VwhMvcSUdMIU5PisjYMPkoQTicqcWVNuNtvjhBrQgIgU0LS5B1eBEd5npd+B7Y9Is40oJqroRBMbwmJh/KDkf0="
     },
     {
       "rid": "win-x86",
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.11/SubVost-VPN-1.0.11-Windows-x86-Setup.exe",
-      "size": 79872695,
-      "sha256": "567a16677e10741a3a45933bf325126ce725afb3948e999adab1e39fe2e22651",
-      "signature": "MEQCICefpv+IILLnRJTca0Giz/C2yFh2BeISfaV72NZwIgzlAiAxapMMeVV3hAum9R1dwsUtZVyqHPlkyez7wPTACN3YxQ=="
+      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.12/SubVost-VPN-1.0.12-Windows-x86-Setup.exe",
+      "size": 79884688,
+      "sha256": "31449c18f846d3e5415ada926292ec7e6dbd1b7557925fce36eb636a1d78db9f",
+      "signature": "MEYCIQClK25TClyOxG3OfqlipoauBPKc8sL9tQ7U8z2q22/AkwIhAMu7AprhTUPOmcVhK0wCuYECyU7YIBEPv1zViUYjy5i/"
     }
   ]
 }
