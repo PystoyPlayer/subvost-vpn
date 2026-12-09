@@ -12,23 +12,23 @@
     {
       "rid": "win-arm64",
       "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.12/SubVost-VPN-1.0.12-Windows-arm64-Setup.exe",
-      "size": 73335797,
-      "sha256": "357807df6ac4dd34d93f497886b59070730e8d09c7d22ab52e820b5100e63a73",
-      "signature": "MEQCIFMtTsZs3nToKFJp+VJ/PBvGU87C+tDk0pplDlrQMYqTAiA/dSgcJdqBx2wMjjiHHuI0gBX/+ybROXhhwLs7b/M67g=="
+      "size": 73336657,
+      "sha256": "fe213fbc423e7218f74a34d569ed98a32abf6f1d5e2a30699310ce6bc587530b",
+      "signature": "MEYCIQD5FdL7ieRuzYYMIyyZVi6yJGM0Pwlxb9gnmlqhSCyKewIhAJ/LurtKWrREfkKj8GSQlhu8yibYJQW8GJlCbAa9dUTx"
     },
     {
       "rid": "win-x64",
       "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.12/SubVost-VPN-1.0.12-Windows-x64-Setup.exe",
-      "size": 84723887,
-      "sha256": "59cdf2085a948d3e3f5cbfea30c044d226cd9d4f95090fe1dca1f1361f6216f5",
-      "signature": "MEUCIQDM1VwhMvcSUdMIU5PisjYMPkoQTicqcWVNuNtvjhBrQgIgU0LS5B1eBEd5npd+B7Y9Is40oJqroRBMbwmJh/KDkf0="
+      "size": 84735229,
+      "sha256": "9e7f9876f0dab0ea0fd24fccee96b4e8952e9d27150a435a96140ec8bb01baf2",
+      "signature": "MEYCIQCf7MjPDtwuloxDA1rUV8ptZ+oV1EQlvECn8PR/hbNm5AIhAKRj8m4UCn7ZWCRivlbImHRkCHINVfls3DZ6wQLIYYMC"
     },
     {
       "rid": "win-x86",
       "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/windows-v1.0.12/SubVost-VPN-1.0.12-Windows-x86-Setup.exe",
-      "size": 79884688,
-      "sha256": "31449c18f846d3e5415ada926292ec7e6dbd1b7557925fce36eb636a1d78db9f",
-      "signature": "MEYCIQClK25TClyOxG3OfqlipoauBPKc8sL9tQ7U8z2q22/AkwIhAMu7AprhTUPOmcVhK0wCuYECyU7YIBEPv1zViUYjy5i/"
+      "size": 79895775,
+      "sha256": "fb7d3fa73f99eb8f7ad6e5832a4912b7bffeb9f4b02f5e86d3d0d8248bbd30e5",
+      "signature": "MEUCIQCtElL6RMHsf2dt2qfxTaxfuZTemLbdy8VnkwL7om1i1gIgWXd4ECls+aJPPlabphUIh7T1spjBe622EaCWLs3kPk0="
     }
   ]
 }
