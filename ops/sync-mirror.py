@@ -34,6 +34,27 @@ NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9._+-]{0,180}\Z')
 WINDOWS_RELEASE_CEILING = '1.0.12'  # Explicit publication ceiling; future diagnostics remain excluded.
 MACOS_RELEASE_CEILING = '1.0.21'  # Promoted helper; keep failed NE out of every fallback.
 WITHDRAWN_MACOS_VERSIONS = frozenset(('1.0.0', '1.0.1', '1.0.2', '1.0.3', '1.0.4', '1.0.5', '1.0.6', '1.0.14', '1.0.15', '1.0.17'))
+# Approved same-version republication (Windows 1.0.12: build 68 replaced by build 69).
+# An existing file may change only between the listed digests, in either direction
+# (so a rollback to 68 also syncs); any other difference still stops the sync.
+_W1012 = 'windows-v1.0.12'
+REPLACEABLE = {
+    (_W1012, 'SubVost-VPN-1.0.12-Windows-x64-Setup.exe'): frozenset((
+        '59cdf2085a948d3e3f5cbfea30c044d226cd9d4f95090fe1dca1f1361f6216f5',
+        '9e7f9876f0dab0ea0fd24fccee96b4e8952e9d27150a435a96140ec8bb01baf2')),
+    (_W1012, 'SubVost-VPN-1.0.12-Windows-x86-Setup.exe'): frozenset((
+        '31449c18f846d3e5415ada926292ec7e6dbd1b7557925fce36eb636a1d78db9f',
+        'fb7d3fa73f99eb8f7ad6e5832a4912b7bffeb9f4b02f5e86d3d0d8248bbd30e5')),
+    (_W1012, 'SubVost-VPN-1.0.12-Windows-arm64-Setup.exe'): frozenset((
+        '357807df6ac4dd34d93f497886b59070730e8d09c7d22ab52e820b5100e63a73',
+        'fe213fbc423e7218f74a34d569ed98a32abf6f1d5e2a30699310ce6bc587530b')),
+    (_W1012, 'windows-testing.json'): frozenset((
+        '45453e33c99e763cb4df53edf9503f97fa538db653c99671371ae310a784cadf',
+        'c45c024d745458e098ca17966a9219c23d1595e40e9f16e9b8e3106c65e60440')),
+    (_W1012, 'SHA256SUMS.txt'): frozenset((
+        'fb0c2cc6ae7eba6d67fb1dcd926b5d2a3877299bdee4a1bce53fc14a95ea0a89',
+        'a238ea045e835c5cd9b6ce40db5db05272ed1a939797663b8bf9c8365439f33a')),
+}
 
 
 def version(value):
@@ -147,14 +168,31 @@ def validate_asset(tag, asset):
     return source, size, sha[7:]
 
 
+def pending_replacement(tag, name, size, sha):
+    """True when an existing file is an approved older/newer build of the same asset.
+
+    False when the file is absent or already has the expected bytes; any other
+    difference raises, exactly as for every immutable asset."""
+    target = ROOT / 'releases' / tag / name
+    if not target.exists():
+        return False
+    if target.is_symlink() or not target.is_file():
+        raise ValueError(f'Existing immutable asset differs: {name}')
+    if target.stat().st_size == size and digest(target) == sha:
+        return False
+    allowed = REPLACEABLE.get((tag, name), frozenset())
+    if sha in allowed and digest(target) in allowed:
+        return True
+    raise ValueError(f'Existing immutable asset differs: {name}')
+
+
 def download(item):
     tag, asset = item
     source, size, sha = validate_asset(tag, asset)
     target = ROOT / 'releases' / tag / asset['name']
     target.parent.mkdir(parents=True, exist_ok=True)
-    if target.exists():
-        if target.stat().st_size != size or digest(target) != sha:
-            raise ValueError(f'Existing immutable asset differs: {target.name}')
+    if target.exists() and not pending_replacement(tag, asset['name'], size, sha):
+        pass
     else:
         # ProtectSystem/ReadWritePaths can put STATE and ROOT on distinct bind
         # mounts even on one disk. Stage on the destination mount for rename.
@@ -299,7 +337,10 @@ def run():
             validate_asset(tag, asset)
         total = sum(a['size'] for _, a in items)
         existing = sum(p.stat().st_size for p in (ROOT / 'releases').rglob('*') if p.is_file())
-        needed = sum(a['size'] for tag, a in items if not (ROOT / 'releases' / tag / a['name']).exists())
+        # A replacement is staged in full before the old bytes go, so it counts as new bytes.
+        needed = sum(a['size'] for tag, a in items if not (ROOT / 'releases' / tag / a['name']).exists()
+                     or ((tag, a['name']) in REPLACEABLE
+                         and pending_replacement(tag, a['name'], a['size'], a['digest'][7:])))
         check_disk_budget(total, existing, needed, shutil.disk_usage(ROOT).free)
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             assets = list(pool.map(download, items))

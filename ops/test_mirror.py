@@ -206,6 +206,54 @@ class MirrorTests(unittest.TestCase):
             runner.assert_not_called()
             self.assertEqual(target.read_bytes(), b'bad')
 
+    def replaceable_fixture(self, d, old, new):
+        name = 'SubVost-VPN-1.0.12-Windows-x64-Setup.exe'
+        target = Path(d) / 'releases/windows-v1.0.12' / name
+        target.parent.mkdir(parents=True)
+        target.write_bytes(old)
+        sha = hashlib.sha256(new).hexdigest()
+        a = dict(name=name, size=len(new), digest='sha256:' + sha,
+                 browser_download_url=m.SOURCE + 'windows-v1.0.12/' + name)
+        allowed = {('windows-v1.0.12', name): frozenset((hashlib.sha256(old).hexdigest(), sha))}
+        return target, a, allowed
+
+    def test_approved_same_version_replacement_is_atomic_and_verified(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(m, 'ROOT', Path(d)):
+            target, a, allowed = self.replaceable_fixture(d, b'build-68', b'build-69')
+            def fetch(args, check):
+                Path(args[args.index('--output') + 1]).write_bytes(b'build-69')
+            with patch.object(m, 'REPLACEABLE', allowed), patch.object(m.subprocess, 'run', side_effect=fetch):
+                self.assertTrue(m.pending_replacement('windows-v1.0.12', a['name'], a['size'], a['digest'][7:]))
+                m.download(('windows-v1.0.12', a))
+                self.assertFalse(m.pending_replacement('windows-v1.0.12', a['name'], a['size'], a['digest'][7:]))
+            self.assertEqual(target.read_bytes(), b'build-69')
+            self.assertEqual(list(Path(d).rglob('asset-*')), [])
+
+    def test_failed_replacement_keeps_previous_bytes(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(m, 'ROOT', Path(d)):
+            target, a, allowed = self.replaceable_fixture(d, b'build-68', b'build-69')
+            def corrupt(args, check):
+                Path(args[args.index('--output') + 1]).write_bytes(b'build-6X')
+            with patch.object(m, 'REPLACEABLE', allowed), patch.object(m.subprocess, 'run', side_effect=corrupt):
+                with self.assertRaises(ValueError):
+                    m.download(('windows-v1.0.12', a))
+            self.assertEqual(target.read_bytes(), b'build-68')
+            self.assertEqual(list(Path(d).rglob('asset-*')), [])
+
+    def test_unlisted_digest_is_still_immutable(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(m, 'ROOT', Path(d)):
+            target, a, allowed = self.replaceable_fixture(d, b'unknown!', b'build-69')
+            listed = {key: frozenset((a['digest'][7:], 'b' * 64)) for key in allowed}
+            with patch.object(m, 'REPLACEABLE', listed), patch.object(m.subprocess, 'run') as runner:
+                with self.assertRaises(ValueError):
+                    m.download(('windows-v1.0.12', a))
+            runner.assert_not_called()
+            self.assertEqual(target.read_bytes(), b'unknown!')
+
+    def test_replacement_list_is_windows_1012_only(self):
+        self.assertEqual({tag for tag, _ in m.REPLACEABLE}, {'windows-v1.0.12'})
+        self.assertTrue(all(len(v) == 2 and all(len(s) == 64 for s in v) for v in m.REPLACEABLE.values()))
+
     def test_failed_download_never_becomes_public(self):
         with tempfile.TemporaryDirectory() as d, patch.object(m, 'ROOT', Path(d) / 'www'), patch.object(m, 'STATE', Path(d)):
             a = dict(name='test.dmg', size=3, digest='sha256:' + 'a' * 64,
