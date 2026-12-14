@@ -27,6 +27,13 @@ p { color:var(--muted); }
 #result { max-width:480px; margin:0 auto; }
 #result h1 { font-size:clamp(31px,4vw,40px); }
 .primary { display:flex; justify-content:center; align-items:center; background:var(--action); color:white; font-weight:650; padding:13px; border-radius:12px; min-height:49px; margin:23px 0; }
+#ios-invite ol { padding-left:1.55em; margin:20px 0 0; }
+#ios-invite li { text-wrap:balance; }
+#ios-invite li + li { margin-top:6px; }
+#ios-invite li::marker { color:var(--link); font-weight:650; }
+#ios-code { margin:12px 0 0; color:var(--text); font-weight:650; }
+#ios-invite:not([hidden]) + .primary { margin:14px 0 0; text-align:center; }
+#ios-store { display:block; min-height:44px; padding:12px 0; margin-bottom:8px; text-align:center; }
 summary { list-style:none; cursor:pointer; }
 summary::-webkit-details-marker { display:none; }
 #result details { border-top:1px solid var(--line); padding:0 4px 3px; }
@@ -34,6 +41,6 @@ summary::-webkit-details-marker { display:none; }
 #result summary:after { content:"⌄"; margin-left:auto; color:var(--muted); }
 #result details[open] summary:after { transform:rotate(180deg); }
 #result details p { margin:5px 0 12px; }
-@media (hover:hover) { .row:hover { background:var(--hover); } .row:hover:before,.row:hover + .row:before { opacity:0; } #back:hover,#result summary:hover { color:white; } .primary:hover { background:#3b73bc; } #trouble a:hover,#flight:hover,.service-help a:hover { text-decoration:underline; } }
+@media (hover:hover) { .row:hover { background:var(--hover); } .row:hover:before,.row:hover + .row:before { opacity:0; } #back:hover,#result summary:hover { color:white; } .primary:hover { background:#3b73bc; } #trouble a:hover,#flight:hover,#ios-store:hover,.service-help a:hover { text-decoration:underline; } }
 @media (max-width:640px) { main { width:auto; margin:32px 24px; } header { padding:18px 23px; } #step { grid-template-columns:1fr; gap:12px; } .row { padding:13px 10px; } nav { margin-bottom:16px; } #result { margin:0; } }
 @media (prefers-reduced-motion:no-preference) { .enter { animation:enter .22s ease-out; } @keyframes enter { from { opacity:.45;transform:translateY(9px); } to { opacity:1;transform:translateY(0); } } }

@@ -28,8 +28,6 @@ const instructions = {
   android:'Откройте скачанный APK. Если Android запросит разрешение на установку, разрешите её для приложения, из которого открываете файл.',
   macos:'Откройте DMG и перетащите SubVost VPN в «Программы». Запустите приложение оттуда.',
   tvos:'Установите TestFlight на iPhone или iPad и Apple TV с одним аккаунтом App Store. Примите приглашение на телефоне, затем откройте TestFlight на Apple TV и установите SubVost.',
-  ipad:'Установите TestFlight из App Store, затем вернитесь сюда и откройте приглашение.',
-  ios:'Установите TestFlight из App Store, затем вернитесь сюда и откройте приглашение.',
   windows:'Запустите установщик SubVost Connect и следуйте подсказкам Windows.',
   linux:'Установите пакет средствами своего дистрибутива. Для AppImage разрешите выполнение файла.'
 };
@@ -77,6 +75,9 @@ function route(moveFocus = false) {
   $('step').hidden = onResult;
   $('result').hidden = !onResult;
   $('navigation').hidden = !path.length;
+  const english = englishInvitation();
+  $('back').lang = english ? 'en' : 'ru';
+  $('back').textContent = english ? '←  Back' : '←  Назад';
   $('back').href = '#' + path.slice(0,-1).join('/');
   if (step) {
     const [field,question,hint,options] = step;
@@ -115,6 +116,12 @@ function action(caption,url) {
   $('download').textContent = caption;
   $('download').hidden = false;
 }
+function mobileInvitation() {
+  return ['ios', 'ipad'].includes(state.os) && state.variant === 'mobile';
+}
+function englishInvitation() {
+  return mobileInvitation() && /^en(?:-|$)/i.test(window.navigator.language);
+}
 function renderResult() {
   const build = selectBuild(builds,state);
   const supportedIOS = ['ios','ipad','tvos'].includes(state.os) && state.variant === 'mobile';
@@ -122,11 +129,20 @@ function renderResult() {
   $('download').removeAttribute('href');
   $('alternative').hidden = true;
   $('alternative').removeAttribute('href');
-  $('install').hidden = !(build || supportedIOS);
+  const mobile = mobileInvitation();
+  const english = englishInvitation();
+  $('result').lang = english ? 'en' : 'ru';
+  $('trouble-title').textContent = english ? 'Trouble downloading or installing?' : 'Проблема со скачиванием или установкой?';
+  $('support-link').textContent = english ? 'Contact support' : 'Написать в поддержку';
+  $('ios-invite').hidden = !mobile;
+  $('ios-store').hidden = !mobile;
+  if (mobile) $('download').setAttribute('aria-describedby', 'ios-code');
+  else $('download').removeAttribute('aria-describedby');
+  $('install').hidden = mobile || !(build || supportedIOS);
   $('trouble').hidden = false;
-  $('flight').hidden = !supportedIOS;
+  $('flight').hidden = mobile || !supportedIOS;
   $('android-install-conflict').hidden = !(build && state.os === 'android');
-  $('instruction').textContent = instructions[state.os];
+  $('instruction').textContent = instructions[state.os] || '';
   $('meta').textContent = '';
   if (['ios','ipad','tvos'].includes(state.os)) {
     if (!supportedIOS) {
@@ -136,7 +152,17 @@ function renderResult() {
     }
     $('title').textContent = state.os === 'tvos' ? 'SubVost для Apple TV' : state.os === 'ipad' ? 'SubVost для iPad' : 'SubVost для iPhone и iPad';
     $('meta').textContent = state.os === 'tvos' ? 'tvOS 18+ · TestFlight. Откройте приглашение на iPhone или iPad.' : appleMobileMinimum + '+ · TestFlight';
-    action('Открыть в TestFlight','https://testflight.apple.com/join/XPHxBArP');
+    const open = english ? 'Open in TestFlight' : 'Открыть в TestFlight';
+    if (mobile) {
+      if (english) $('title').textContent = 'SubVost for iPhone and iPad';
+      $('ios-invite').lang = english ? 'en' : 'ru';
+      $('ios-first').textContent = english ? 'Install TestFlight.' : 'Установите TestFlight.';
+      $('ios-second').textContent = english ? `Return here and tap “${open}”.` : `Вернитесь сюда и нажмите «${open}».`;
+      $('ios-code').textContent = english ? 'No invitation code needed.' : 'Пригласительный код не нужен.';
+      $('ios-store').href = $('flight').href;
+      $('ios-store').textContent = english ? 'Get TestFlight on the App Store' : 'Скачать TestFlight в App Store';
+    }
+    action(open,'https://testflight.apple.com/join/XPHxBArP');
     return;
   }
   if (state.variant === 'unsupported') {
