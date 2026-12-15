@@ -71,7 +71,8 @@ test('Pages still links to releases when both catalog sources fail', async t => 
 
 test('Pages markup and the script-free fallback work under the project prefix', () => {
   const html = read('index.html');
-  assert.ok(!html.includes(MIRROR_ORIGIN));
+  // rel=canonical names the main site but is never fetched; nothing else may point there.
+  assert.ok(!html.replace(/<link rel="canonical"[^>]*>/, '').includes(MIRROR_ORIGIN));
   assert.equal(html.match(/href="\.\/files\.html"/g)?.length, 2);
   const fallback = read('files.html');
   assert.ok(!fallback.includes(MIRROR_ORIGIN));
@@ -94,4 +95,8 @@ test('main site still offers the checked copy alongside the GitHub download', as
   assert.equal(get('download').href, apk.url);
   assert.equal(get('alternative').hidden, false);
   assert.equal(get('alternative').href, copy.url);
+});
+test('the main site stays the canonical address (canonical is never fetched)',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  assert.match(html,/<link rel="canonical" href="https:\/\/download\.subvost\.fun\/">/);
 });
