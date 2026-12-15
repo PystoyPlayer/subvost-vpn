@@ -2,13 +2,13 @@
   "schema": 1,
   "platform": "ios",
   "channel": "testing",
-  "build": 172,
+  "build": 188,
   "version": "1.0.0",
   "minBuild": 0,
   "critical": false,
   "notes": {
-    "ru": "Если переключатель «Обход белых списков» включён, пока этот режим временно недоступен, приложение само подключается обычным способом.",
-    "en": "If the Allowlist bypass switch is on while that mode is temporarily unavailable, the app now connects in regular mode on its own."
+    "ru": "Новый дизайн, обновлённый режим «Обход белых списков» и новое ядро подключения; быстрее подключается и отключается.",
+    "en": "New design, an updated Allowlist bypass mode and a new connection engine; connects and disconnects faster."
   },
   "testflight": "https://testflight.apple.com/join/XPHxBArP"
 }
