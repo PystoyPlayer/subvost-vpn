@@ -5,7 +5,7 @@ Public entry point: https://download.subvost.fun/
 The Russian download site serves static copies. It does not
 proxy arbitrary URLs, subscriptions, or VPN traffic. GitHub Releases remains
 the canonical publisher and primary download; Russia is an explicit secondary
-option for slow GitHub downloads on both selectors. Existing application update
+option on the main site only. Existing application update
 feeds are deliberately unchanged: old Windows/Android clients restrict asset
 hosts to GitHub, and macOS appcasts are signed independently of their DMGs.
 
@@ -65,8 +65,11 @@ for UI, while catalogue, manifest, file list and installers stay under the old
 root. Website publishing cannot overwrite those generated resources.
 
 GitHub Pages still publishes `main:/docs` independently as a working backup,
-without a forced redirect. `download.subvost.fun` is the canonical website; both
-sites default to GitHub installers and offer the same official files from Russia.
+without a forced redirect. Each site loads its own relative `catalog.json`.
+Only the main site requests the mirror manifest and offers verified copies.
+Pages points to GitHub Releases. Its static `docs/files.html` serves browsers
+without scripts and is excluded from site sync. The main site keeps its generated
+file list. Publish catalog changes alongside new releases.
 Legacy update feeds remain unchanged until clients explicitly trust the mirror.
 
 The signed native macOS 1.0.0 (build 66) appcast is a separate publication at

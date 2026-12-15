@@ -1,8 +1,16 @@
-import { buildCatalog, buildPublishedCatalog, selectBuild } from './lib/catalog.mjs?v=20261018-helper76';
+import { buildCatalog, buildPublishedCatalog, selectBuild, RELEASES_URL } from './lib/catalog.mjs?v=20261018-helper76';
 import { initialSelection, choose } from './lib/selection.mjs?v=20261109-apple-family';
 import { downloadSource, MIRROR_ORIGIN } from './lib/mirror.mjs?v=20260920-compact';
 
 const $ = id => document.getElementById(id);
+const onMirror = location.origin === MIRROR_ORIGIN;
+const filesURL = onMirror ? `${MIRROR_ORIGIN}/files.html` : RELEASES_URL;
+if (!onMirror) {
+  for (const link of document.querySelectorAll('a[href$="files.html"]')) link.href = filesURL;
+  const hint = document.querySelector('#android-install-conflict p')?.lastChild;
+  if (hint) hint.textContent = hint.textContent.replace('с запасного сервера', 'заново');
+}
+
 let state = initialSelection();
 let path = [];
 let onResult = false;
@@ -146,7 +154,7 @@ function renderResult() {
   }
   if (!build) {
     $('title').textContent = loading ? 'Загружаем каталог…' : catalogUnavailable ? 'Каталог временно недоступен' : 'Для этого устройства пока нет сборки';
-    if (!loading) action('Открыть список файлов','https://download.subvost.fun/files.html');
+    if (!loading) action('Открыть список файлов',filesURL);
     return;
   }
   const system = state.os === 'android' ? (state.variant === 'mobile' ? 'Android 6+' : 'Android 5') : names[state.os];
@@ -193,8 +201,6 @@ function svgIcon(kind) {
 function brandIcon(name) {
   const img = document.createElement('img'); img.src = `icons/${name}.svg`; img.alt = ''; img.className = 'icon brand-symbol'; return img;
 }
-// One request per ten minutes per browser; no perpetual polling or tracking.
-// A checked-in snapshot keeps the page usable if GitHub API is blocked/rate-limited.
 async function fetchJSON(url, timeout, headers = {}) {
   // AbortSignal.timeout is absent from Safari shipped with older supported Macs.
   const controller = new AbortController();
@@ -213,10 +219,8 @@ async function loadCatalog() {
     snapshot = data.releases;
     catalogChanged();
   } catch { /* The live request can recover. */ }
-  // No GitHub API dependency on the Russian page. Both mirrored releases and
-  // the bundled public fallback have byte-verified publication records. Mirror
-  // download availability is checked independently against its own manifest.
-  if (location.origin === MIRROR_ORIGIN && snapshot.length) {
+  // Each host has its own catalog. Only fall back to the API if it is unavailable.
+  if (snapshot.length) {
     loading = false;
     catalogChanged();
     return;
@@ -232,19 +236,17 @@ async function loadCatalog() {
       if (!checked.length) throw new Error('No usable release assets');
       try { localStorage.setItem('subvost-public-releases-v3', JSON.stringify({ time: Date.now(), releases })); } catch { /* caching is optional */ }
     }
-    // GitHub/CDN and the ten-minute browser cache can predate the published
-    // snapshot. Keep the newest validated asset per OS/CPU/package in that case.
-    // Release removal must also update the checked-in snapshot.
-    builds = buildPublishedCatalog([...snapshot, ...releases]);
-
+    builds = buildPublishedCatalog(releases);
   } catch {
-    catalogUnavailable = !snapshot.length;
+    catalogUnavailable = true;
   }
   loading = false;
   catalogChanged();
 }
 loadCatalog();
-fetchJSON(`${MIRROR_ORIGIN}/manifest.json`, 5000)
-  .then(manifest => { mirrorManifest = manifest; })
-  .catch(() => { /* GitHub remains available; unverified mirror options stay disabled. */ })
-  .finally(() => { if (onResult) renderResult(); });
+if (onMirror) {
+  fetchJSON(`${MIRROR_ORIGIN}/manifest.json`, 5000)
+    .then(manifest => { mirrorManifest = manifest; })
+    .catch(() => { /* GitHub remains available; unverified mirror options stay disabled. */ })
+    .finally(() => { if (onResult) renderResult(); });
+}
