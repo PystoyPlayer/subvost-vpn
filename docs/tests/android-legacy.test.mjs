@@ -26,3 +26,11 @@ test('Android install help separates same-signer updates from conditional old-be
   assert.doesNotMatch(app,/При обновлении не удаляйте приложение — подписка сохранится|удалите прежнее устройство/);
   assert.doesNotMatch(help,/завтра|утром|ошибка исправлена|удалите прежнее устройство/);
 });
+test('Android result offers a re-download hint with the size Android shows',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const app=readFileSync(new URL('../app.mjs',import.meta.url),'utf8');
+  assert.match(html,/<a id="download" class="primary" hidden><\/a><p id="android-redownload" hidden><\/p>/);
+  assert.match(app,/\$\('android-redownload'\)\.hidden = true;/);
+  assert.match(app,/if \(state\.os === 'android'\) \{[\s\S]*?скачайте его ещё раз: иногда загрузка повреждается в пути\. Полный файл — ' \+ shown \+ ' МБ\.'/);
+  assert.equal((60364103/1e6).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2}),'60,36');
+});

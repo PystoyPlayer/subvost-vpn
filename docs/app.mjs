@@ -126,6 +126,7 @@ function renderResult() {
   $('trouble').hidden = false;
   $('flight').hidden = !supportedIOS;
   $('android-install-conflict').hidden = !(build && state.os === 'android');
+  $('android-redownload').hidden = true;
   $('instruction').textContent = instructions[state.os];
   $('meta').textContent = '';
   if (['ios','ipad','tvos'].includes(state.os)) {
@@ -161,6 +162,12 @@ function renderResult() {
   $('meta').textContent = info.filter(Boolean).join(' · ');
   if (state.os === 'windows' && build.format === 'zip') $('instruction').textContent = 'Распакуйте ZIP в отдельную папку и запустите SubVost Connect.';
   action('Скачать ' + build.format.toUpperCase(),build.url);
+  if (state.os === 'android') {
+    // The size as Android itself shows it (decimal megabytes), to compare with the downloaded file.
+    const shown = (build.size / 1e6).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2});
+    $('android-redownload').textContent = 'Если файл не устанавливается — скачайте его ещё раз: иногда загрузка повреждается в пути. Полный файл — ' + shown + ' МБ.';
+    $('android-redownload').hidden = false;
+  }
   const mirror = downloadSource(build,mirrorManifest);
   if (mirror.mirrored) {
     $('alternative').textContent = 'Скачать тот же файл с сервера в РФ';
