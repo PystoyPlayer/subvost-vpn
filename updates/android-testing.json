@@ -2,31 +2,14 @@
   "schema": 1,
   "platform": "android",
   "channel": "stable",
-  "build": 102,
-  "version": "1.0.52",
-  "minSdk": 23,
-  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.52/SubVost-VPN-Android-1.0.52.apk",
-  "size": 104146997,
-  "sha256": "7ed398aecfe901bba414ee31b773864386d68fff7a53a2480f0435d8cd2f825c",
+  "version": "1.1.0",
+  "build": 110,
   "notes": {
-    "ru": "Исправлено: если обход ограничений временно недоступен, приложение больше не остаётся без подключения и даёт подключиться обычным способом. На время технических работ переключатель обхода выключается и становится неактивным, в том числе после обновления подписки.",
-    "en": "Fixed: when the restriction bypass is temporarily unavailable, the app no longer stays without a connection and lets you connect the regular way. During maintenance the bypass switch is off and inactive, including after a subscription refresh."
+    "ru": "Новый интерфейс, обновлённый режим обхода белых списков и перенос ядра на Rust.",
+    "en": "New interface, updated bypass mode, and Rust core migration."
   },
-  "variants": {
-    "arm64-v8a": {
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.52/SubVost-VPN-Android-1.0.52-arm64-v8a.apk",
-      "sha256": "37d6c5c8b8d19c5350088639eb5c9ec9db9c2f2e5c4b514ee3cacb12113c4ae2",
-      "size": 45165309
-    },
-    "armeabi-v7a": {
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.52/SubVost-VPN-Android-1.0.52-armeabi-v7a.apk",
-      "sha256": "c79a973ef82192bac77de3594f5de64f926e973ffb07ab4b6a21095fd9f46fb0",
-      "size": 35923891
-    },
-    "x86_64": {
-      "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.52/SubVost-VPN-Android-1.0.52-x86-64.apk",
-      "sha256": "5860e6ebf7739f92d8d789ee340a3f48f7b9efd73cf3149a66b90852e8a6a47f",
-      "size": 38413575
-    }
-  }
+  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.0/SubVost-VPN-Android-1.1.0.apk",
+  "minSdk": 23,
+  "size": 60364103,
+  "sha256": "587fa79c3ca14bb5309e3c5feace4866613eccd9e2619c4fd96df1061d967936"
 }

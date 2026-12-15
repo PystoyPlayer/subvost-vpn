@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "platform": "android",
-  "channel": "testing",
-  "build": 98,
-  "version": "1.0.48",
-  "minSdk": 21,
-  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.48/SubVost-VPN-Android-Legacy-1.0.48.apk",
-  "size": 77704617,
-  "sha256": "37a388e513dd5fa6c0bdf9f389d698c35d668141e8cf3453d4489ff75dacce59",
+  "channel": "stable",
+  "version": "1.1.0",
+  "build": 110,
   "notes": {
-    "ru": "Стабильнее подключение в сложных сетях и при смене сети во время подключения. Меньше расход батареи, пока сервер недоступен. Обход белых списков включается быстрее и надёжнее. Приложение можно запускать на Android TV. Журнал для поддержки стал подробнее. Поддерживается системная настройка «Постоянный VPN»; локация меняется надёжно, даже если сразу свернуть приложение.",
-    "en": "More stable connections on difficult networks and when the network changes while connecting. Less battery drain while the server is unreachable. The allowlist bypass starts faster and more reliably. The app can now be launched on Android TV. A more detailed log for support. The system Always-on VPN setting is supported; the location changes reliably even if you minimize the app right away."
-  }
+    "ru": "Новый интерфейс, обновлённый режим обхода белых списков и перенос ядра на Rust.",
+    "en": "New interface, updated bypass mode, and Rust core migration."
+  },
+  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.0/SubVost-VPN-Android-Legacy-1.1.0.apk",
+  "minSdk": 21,
+  "size": 34921953,
+  "sha256": "f7fbbb8f962cef25d8c0e8aac7173d0fe8b8e0158ba19bdf05847064b07c5e95"
 }
