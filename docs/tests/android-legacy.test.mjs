@@ -34,3 +34,8 @@ test('Android result offers a re-download hint with the size Android shows',()=>
   assert.match(app,/if \(state\.os === 'android'\) \{[\s\S]*?скачайте его ещё раз: иногда загрузка повреждается в пути\. Полный файл — ' \+ shown \+ ' МБ\.'/);
   assert.equal((60364103/1e6).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2}),'60,36');
 });
+test('Android size line uses decimal megabytes like Android itself',()=>{
+  const app=readFileSync(new URL('../app.mjs',import.meta.url),'utf8');
+  assert.match(app,/const size = state\.os === 'android' \? \(build\.size \/ 1e6\)\.toLocaleString\('ru',\{minimumFractionDigits:2,maximumFractionDigits:2\}\)/);
+  assert.match(app,/: \(build\.size \/ 1048576\)\.toLocaleString\('ru',\{maximumFractionDigits:1\}\);/);
+});

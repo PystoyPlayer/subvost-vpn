@@ -160,7 +160,9 @@ function renderResult() {
   }
   const system = state.os === 'android' ? (state.variant === 'mobile' ? 'Android 6+' : 'Android 5') : names[state.os];
   $('title').textContent = 'SubVost для ' + system;
-  const size = (build.size / 1048576).toLocaleString('ru',{maximumFractionDigits:1});
+  // Android shows decimal megabytes; the page says the same for Android (the re-download hint uses the same value).
+  const size = state.os === 'android' ? (build.size / 1e6).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2})
+    : (build.size / 1048576).toLocaleString('ru',{maximumFractionDigits:1});
   const cpu = architectures[state.os]?.find(([id]) => id === state.arch);
   const info = [build.version + (build.prerelease ? ' · бета' : ''),cpu && (state.os === 'macos' ? cpu[1] : state.arch),state.os === 'macos' && (state.variant === 'modern' ? 'macOS 13+' : 'macOS 11–12'),size + ' МБ'];
   if (state.os === 'android' && state.variant === 'legacy' && !build.prerelease) {

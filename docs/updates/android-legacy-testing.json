@@ -2,14 +2,14 @@
   "schema": 1,
   "platform": "android",
   "channel": "stable",
-  "version": "1.1.0",
-  "build": 110,
+  "version": "1.1.1",
+  "build": 111,
   "notes": {
-    "ru": "Новый интерфейс, обновлённый режим обхода белых списков и перенос ядра на Rust.",
-    "en": "New interface, updated bypass mode, and Rust core migration."
+    "ru": "Если при первом добавлении подписки связь прервалась, приложение само повторит попытку. Главный экран не нагружает телефон, когда приложение свёрнуто или экран погашен.",
+    "en": "If the connection drops while you add a subscription for the first time, the app retries on its own. The home screen no longer loads the phone while the app is in the background or the screen is off."
   },
-  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.0/SubVost-VPN-Android-Legacy-1.1.0.apk",
+  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.1/SubVost-VPN-Android-Legacy-1.1.1.apk",
   "minSdk": 21,
-  "size": 34921953,
-  "sha256": "f7fbbb8f962cef25d8c0e8aac7173d0fe8b8e0158ba19bdf05847064b07c5e95"
+  "size": 34931140,
+  "sha256": "72a6fa07f4c16a0a80de0240365612eab5bbb3625b745cd0b65f55bd60b54f89"
 }
