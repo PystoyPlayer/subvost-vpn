@@ -14,6 +14,17 @@ export function downloadSource(build, manifest) {
   return { url: expected, mirrored: true };
 }
 
+// Which button gets which source. Android files come from our server first: it serves APKs without byte ranges,
+// so Chrome on Android cannot split the download into parallel slices (15.12: two users got APKs with zero-filled
+// holes exactly where its second and third slices start). GitHub stays the backup source. Other systems keep GitHub
+// first. Without a verified mirror copy there is only the GitHub button.
+export function downloadChoice(build, manifest, os) {
+  const mirror = downloadSource(build, manifest);
+  if (!mirror.mirrored) return { primary: build.url, alternative: null };
+  if (os === 'android') return { primary: mirror.url, alternative: { url: build.url, label: 'Запасной источник: GitHub' } };
+  return { primary: build.url, alternative: { url: mirror.url, label: 'Скачать тот же файл с сервера в РФ' } };
+}
+
 // An explicit mirror choice must never silently download from another source.
 export function selectedDownload(build, manifest, source = 'github') {
   if (source === 'github') return build.url;

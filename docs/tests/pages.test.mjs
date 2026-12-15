@@ -61,6 +61,9 @@ test('Pages makes no request to the main site, even when a verified copy exists'
   assert.equal(get('alternative').href, undefined);
   assert.equal(fileList.href, RELEASES_URL);
   assert.doesNotMatch(hint.textContent, /запасного сервера/);
+  // GitHub links can still be split by Chrome, so the re-download hint must show on Pages too.
+  assert.equal(get('android-redownload').hidden, false);
+  assert.match(get('android-redownload').textContent, /^Если файл не устанавливается — скачайте его ещё раз/);
 });
 
 test('Pages still links to releases when both catalog sources fail', async t => {
@@ -87,14 +90,15 @@ test('Pages markup and the script-free fallback work under the project prefix', 
   }
 });
 
-test('main site still offers the checked copy alongside the GitHub download', async t => {
+test('main site downloads Android from the checked copy, GitHub as the backup source', async t => {
   const { requests, fileList, hint, get } = await openPage(t, MIRROR_ORIGIN);
   assert.equal(fileList.href, MIRROR_ORIGIN + '/files.html');
   assert.match(hint.textContent, /запасного сервера/);
   assert.deepEqual(requests, [MIRROR_ORIGIN + '/catalog.json', MIRROR_ORIGIN + '/manifest.json']);
-  assert.equal(get('download').href, apk.url);
+  assert.equal(get('download').href, copy.url);
   assert.equal(get('alternative').hidden, false);
-  assert.equal(get('alternative').href, copy.url);
+  assert.equal(get('alternative').href, apk.url);
+  assert.equal(get('alternative').textContent, 'Запасной источник: GitHub');
 });
 test('the main site stays the canonical address (canonical is never fetched)',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');

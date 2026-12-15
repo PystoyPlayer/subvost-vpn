@@ -1,6 +1,6 @@
 import { buildCatalog, buildPublishedCatalog, selectBuild, RELEASES_URL } from './lib/catalog.mjs?v=20261018-helper76';
 import { initialSelection, choose } from './lib/selection.mjs?v=20261109-apple-family';
-import { downloadSource, MIRROR_ORIGIN } from './lib/mirror.mjs?v=20260920-compact';
+import { downloadChoice, MIRROR_ORIGIN } from './lib/mirror.mjs?v=20261215-android-mirror';
 
 const $ = id => document.getElementById(id);
 const onMirror = location.origin === MIRROR_ORIGIN;
@@ -169,17 +169,17 @@ function renderResult() {
   }
   $('meta').textContent = info.filter(Boolean).join(' · ');
   if (state.os === 'windows' && build.format === 'zip') $('instruction').textContent = 'Распакуйте ZIP в отдельную папку и запустите SubVost Connect.';
-  action('Скачать ' + build.format.toUpperCase(),build.url);
+  const choice = downloadChoice(build,mirrorManifest,state.os);
+  action('Скачать ' + build.format.toUpperCase(),choice.primary);
   if (state.os === 'android') {
     // The size as Android itself shows it (decimal megabytes), to compare with the downloaded file.
     const shown = (build.size / 1e6).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2});
     $('android-redownload').textContent = 'Если файл не устанавливается — скачайте его ещё раз: иногда загрузка повреждается в пути. Полный файл — ' + shown + ' МБ.';
     $('android-redownload').hidden = false;
   }
-  const mirror = downloadSource(build,mirrorManifest);
-  if (mirror.mirrored) {
-    $('alternative').textContent = 'Скачать тот же файл с сервера в РФ';
-    $('alternative').href = mirror.url;
+  if (choice.alternative) {
+    $('alternative').textContent = choice.alternative.label;
+    $('alternative').href = choice.alternative.url;
     $('alternative').hidden = false;
   }
 }
