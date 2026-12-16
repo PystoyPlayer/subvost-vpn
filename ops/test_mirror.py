@@ -34,8 +34,8 @@ class MirrorTests(unittest.TestCase):
         aliases = m.select_aliases(self.alias_assets())
         self.assertEqual(set(aliases), m.REQUIRED_ALIASES)
         self.assertEqual(len(aliases), 19)
-        self.assertTrue(aliases['SubVost-VPN-Android.apk']['url'].endswith('SubVost-VPN-Android-1.1.3.apk'))
-        self.assertTrue(aliases['SubVost-VPN-Android-Legacy.apk']['url'].endswith('SubVost-VPN-Android-Legacy-1.1.3.apk'))
+        self.assertTrue(aliases['SubVost-VPN-Android.apk']['url'].endswith('SubVost-VPN-Android-1.1.4.apk'))
+        self.assertTrue(aliases['SubVost-VPN-Android-Legacy.apk']['url'].endswith('SubVost-VPN-Android-Legacy-1.1.4.apk'))
         self.assertTrue(aliases['SubVost-VPN-Windows-x64-Setup.exe']['url'].endswith('SubVost-VPN-1.0.12-Windows-x64-Setup.exe'))
         for arch in ('arm64', 'x86_64'):
             self.assertTrue(aliases[f'SubVost-VPN-macOS-{arch}.dmg']['url'].endswith('-1.0.21.dmg'))
