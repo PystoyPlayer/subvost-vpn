@@ -2,14 +2,14 @@
   "schema": 1,
   "platform": "android",
   "channel": "stable",
-  "version": "1.1.2",
-  "build": 112,
+  "version": "1.1.3",
+  "build": 113,
   "notes": {
-    "ru": "Автовыбор локации в режиме обхода теперь пробует следующую локацию, если первая не ответила. При сбое обхода больше не показывается ошибочное «Нет интернета». «Отменить» и «Назад» при добавлении подписки срабатывают сразу.",
-    "en": "Automatic location choice in bypass mode now tries the next location if the first one does not answer. A bypass failure no longer shows a false \"No internet\". Cancel and Back stop adding a subscription at once."
+    "ru": "Режим обхода быстрее находит рабочий путь и после смены сети восстанавливается сам. Исправлены экраны без подписки и с закончившейся подпиской. Отчёты об ошибках доставляются надёжнее.",
+    "en": "Bypass mode finds a working path faster and recovers on its own after a network change. Fixed the screens shown without a subscription and with an expired one. Error reports are delivered more reliably."
   },
-  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.2/SubVost-VPN-Android-1.1.2.apk",
+  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.3/SubVost-VPN-Android-1.1.3.apk",
   "minSdk": 23,
-  "size": 60374641,
-  "sha256": "eececd229c1947f3a7089076231acffa57001a08f354a99d1aea21d9eb728ad9"
+  "size": 60418715,
+  "sha256": "895700f576d757212211c53dd3bfe3125678fb6d4b2f6465cfbb74584cb4e042"
 }
