@@ -2,14 +2,14 @@
   "schema": 1,
   "platform": "android",
   "channel": "stable",
-  "version": "1.1.1",
-  "build": 111,
+  "version": "1.1.2",
+  "build": 112,
   "notes": {
-    "ru": "Если при первом добавлении подписки связь прервалась, приложение само повторит попытку. Главный экран не нагружает телефон, когда приложение свёрнуто или экран погашен.",
-    "en": "If the connection drops while you add a subscription for the first time, the app retries on its own. The home screen no longer loads the phone while the app is in the background or the screen is off."
+    "ru": "Автовыбор локации в режиме обхода теперь пробует следующую локацию, если первая не ответила. При сбое обхода больше не показывается ошибочное «Нет интернета». «Отменить» и «Назад» при добавлении подписки срабатывают сразу.",
+    "en": "Automatic location choice in bypass mode now tries the next location if the first one does not answer. A bypass failure no longer shows a false \"No internet\". Cancel and Back stop adding a subscription at once."
   },
-  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.1/SubVost-VPN-Android-1.1.1.apk",
+  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.2/SubVost-VPN-Android-1.1.2.apk",
   "minSdk": 23,
-  "size": 60373397,
-  "sha256": "e69dcf4bcd89bbf7295a73d37af7f73902bbd4b5ba71ad5d1d27d65781d24451"
+  "size": 60374641,
+  "sha256": "eececd229c1947f3a7089076231acffa57001a08f354a99d1aea21d9eb728ad9"
 }
