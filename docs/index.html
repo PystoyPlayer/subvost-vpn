@@ -8,8 +8,8 @@
   <title>Скачать SubVost Connect</title>
   <link rel="canonical" href="https://download.subvost.fun/">
   <link rel="icon" href="brand.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=20261106-steps">
-  <script type="module" src="app.mjs?v=20261109-ios-16-7&amp;legacy=20261123&amp;redownload=20261215&amp;mirror=20261215&amp;size=20261215"></script>
+  <link rel="stylesheet" href="style.css?v=20261214-invite">
+  <script type="module" src="app.mjs?v=20261109-ios-16-7&amp;legacy=20261123&amp;redownload=20261215&amp;mirror=20261215&amp;size=20261215&amp;invite=20261214"></script>
 </head>
 <body>
   <header><a class="brand" href="./"><img src="brand.png" alt="" width="36" height="36">SubVost Connect</a>
@@ -26,18 +26,26 @@
       <div id="choices"><a href="./files.html">Открыть список файлов</a></div>
     </section>
     <section id="result" hidden><h1 id="title" tabindex="-1"></h1><p id="meta" role="status"></p>
+      <div id="ios-invite" hidden>
+        <ol>
+          <li id="ios-first"></li>
+          <li id="ios-second"></li>
+        </ol>
+        <p id="ios-code"></p>
+      </div>
       <a id="download" class="primary" hidden></a><p id="android-redownload" hidden></p>
+      <a id="ios-store" hidden></a>
       <details id="install"><summary>Как установить</summary>
         <p id="instruction"></p><a id="flight" href="https://apps.apple.com/app/testflight/id899247664" hidden>Установить TestFlight</a>
       </details>
-      <details id="trouble"><summary>Проблема со скачиванием или установкой?</summary>
+      <details id="trouble"><summary id="trouble-title">Проблема со скачиванием или установкой?</summary>
         <a id="alternative" hidden></a><div id="android-install-conflict" hidden>
           <p><strong>«Пакет недействителен».</strong> Дождитесь окончания загрузки. Если ошибка повторилась, скачайте APK с запасного сервера и попробуйте открыть новый файл. Если и он не устанавливается, пришлите в поддержку версию Android и снимок ошибки.</p>
           <p><strong>Android пишет «Конфликт с другим пакетом»?</strong> Сначала проверьте установленную версию SubVost VPN в настройках приложения. Это сообщение не всегда означает проблему с подписью.</p>
           <p><strong>Уже установлена версия 1.0.0 или новее.</strong> Эти выпуски сохраняют одну подпись и рассчитаны на обновление без удаления. При таком конфликте не удаляйте приложение: отправьте в поддержку установленную версию и текст ошибки. Не публикуйте ссылку подписки.</p>
           <p><strong>Переходите со старой беты на 1.0 или новее.</strong> Подпись приложения изменилась. До удаления старой беты сохраните ссылку подписки из бота. После переустановки понадобится повторный импорт; приложение может занять новое место в лимите устройств. Удаление стирает локальные настройки. Если ссылка недоступна или лимит заполнен, сначала обратитесь в поддержку.</p>
         </div>
-        <a href="https://t.me/subvost_vpn_bot">Написать в поддержку</a>
+        <a href="https://t.me/subvost_vpn_bot" id="support-link">Написать в поддержку</a>
       </details>
     </section>
   </main>
