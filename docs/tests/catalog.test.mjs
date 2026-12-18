@@ -126,25 +126,25 @@ test('late catalog with only DEB reconciles pending Linux choice', () => {
   assert.ok(selectBuild(catalog, loaded));
 });
 
-test('both published Android catalog snapshots select stable 114 without a live API', () => {
+test('both published Android catalog snapshots select stable 115 without a live API', () => {
   const state = { os: 'android', variant: 'mobile', arch: 'universal', format: 'apk' };
   const feed = JSON.parse(readFileSync(new URL('../updates/android-testing.json', import.meta.url), 'utf8'));
-  assert.equal(feed.build, 114);
+  assert.equal(feed.build, 115);
   assert.equal(feed.channel, 'stable');
   assert.deepEqual(feed, JSON.parse(readFileSync(new URL('../../updates/android-testing.json', import.meta.url), 'utf8')));
   for (const relative of ['../catalog.json', '../../catalog.json']) {
     const releases = JSON.parse(readFileSync(new URL(relative, import.meta.url), 'utf8')).releases;
     const catalog = buildPublishedCatalog(releases);
     const legacy = selectBuild(catalog, { ...state, variant: 'legacy' });
-    assert.equal(legacy?.version, '1.1.4', relative);
+    assert.equal(legacy?.version, '1.1.5', relative);
     const selected = selectBuild(catalog, state);
-    assert.equal(selected.version, '1.1.4', relative);
+    assert.equal(selected.version, '1.1.5', relative);
     assert.equal(selected.prerelease, false, relative);
     assert.equal(selected.sha256, feed.sha256, relative);
     assert.equal(selected.url, feed.url, relative);
-    assert.equal(selected.name, 'SubVost-VPN-Android-1.1.4.apk', relative);
-    assert.equal(selected.size, 60419316, relative);
-    assert.equal(selected.sha256, 'dd177f131cf180d7d39eee716387edbef4e188c84c3aa7fe6fe6e5011ab50918', relative);
-    assert.equal(selected.url, `${RELEASES_URL}/download/android-v1.1.4/SubVost-VPN-Android-1.1.4.apk`, relative);
+    assert.equal(selected.name, 'SubVost-VPN-Android-1.1.5.apk', relative);
+    assert.equal(selected.size, 60550906, relative);
+    assert.equal(selected.sha256, '4ecbc2ba28086f23b9326d3c1247ca6fee14f062bb0d86e1a10d575c3f464e4e', relative);
+    assert.equal(selected.url, `${RELEASES_URL}/download/android-v1.1.5/SubVost-VPN-Android-1.1.5.apk`, relative);
   }
 });

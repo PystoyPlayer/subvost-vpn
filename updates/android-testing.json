@@ -2,14 +2,14 @@
   "schema": 1,
   "platform": "android",
   "channel": "stable",
-  "version": "1.1.4",
-  "build": 114,
+  "version": "1.1.5",
+  "build": 115,
   "notes": {
-    "ru": "Исправлена кнопка «Назад» на экране сканера QR. Мелкие исправления подписки и отчётов об ошибках.",
-    "en": "Fixed the Back button on the QR scanner screen. Minor fixes to subscriptions and error reports."
+    "ru": "Обход подключается надёжнее и реже обрывается. Приложение больше не разрывает подключение, когда на время пропала мобильная связь. Исправления и улучшения стабильности.",
+    "en": "Bypass connects more reliably and drops less often. The app no longer drops the connection when mobile service is briefly lost. Stability fixes and improvements."
   },
-  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.4/SubVost-VPN-Android-1.1.4.apk",
+  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.5/SubVost-VPN-Android-1.1.5.apk",
   "minSdk": 23,
-  "size": 60419316,
-  "sha256": "dd177f131cf180d7d39eee716387edbef4e188c84c3aa7fe6fe6e5011ab50918"
+  "size": 60550906,
+  "sha256": "4ecbc2ba28086f23b9326d3c1247ca6fee14f062bb0d86e1a10d575c3f464e4e"
 }
