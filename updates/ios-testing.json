@@ -2,13 +2,13 @@
   "schema": 1,
   "platform": "ios",
   "channel": "testing",
-  "build": 188,
+  "build": 197,
   "version": "1.0.0",
   "minBuild": 0,
   "critical": false,
   "notes": {
-    "ru": "Новый дизайн, обновлённый режим «Обход белых списков» и новое ядро подключения; быстрее подключается и отключается.",
-    "en": "New design, an updated Allowlist bypass mode and a new connection engine; connects and disconnects faster."
+    "ru": "Улучшена надёжность подключения в режиме обхода. Исправления и улучшения стабильности.",
+    "en": "Improved connection reliability in bypass mode. Stability fixes and improvements."
   },
   "testflight": "https://testflight.apple.com/join/XPHxBArP"
 }
