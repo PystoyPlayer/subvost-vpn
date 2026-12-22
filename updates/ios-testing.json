@@ -2,13 +2,13 @@
   "schema": 1,
   "platform": "ios",
   "channel": "testing",
-  "build": 197,
-  "version": "1.0.0",
+  "build": 202,
+  "version": "202",
   "minBuild": 0,
   "critical": false,
   "notes": {
-    "ru": "Улучшена надёжность подключения в режиме обхода. Исправления и улучшения стабильности.",
-    "en": "Improved connection reliability in bypass mode. Stability fixes and improvements."
+    "ru": "Быстрее восстанавливается связь после смены сети и после сна, улучшено подключение в режиме обхода. Отчёт теперь отправляется и при включённом VPN, а экран «Проверить соединение» больше не прыгает. Исправлены показ срока подписки, включение VPN через виджет и редкое зависание приложения.",
+    "en": "The connection recovers faster after a network change and after sleep, and bypass mode connects better. Reports can now be sent while the VPN is on, and the connection check screen no longer jumps. Fixed the subscription expiry display, turning the VPN on from the widget, and a rare app freeze."
   },
   "testflight": "https://testflight.apple.com/join/XPHxBArP"
 }
