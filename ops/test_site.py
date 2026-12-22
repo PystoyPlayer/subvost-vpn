@@ -21,6 +21,8 @@ class SiteTests(unittest.TestCase):
                          minSdk=23, size=123, sha256='a'*64,
                          url='https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.0.1/SubVost-VPN-Android-1.0.1.apk')
         self.feed_data = json.dumps(self.feed).encode()
+        self.legacy_feed = dict(self.feed, minSdk=21, url=self.feed['url'].replace('Android-1.0.1', 'Android-Legacy-1.0.1'))
+        self.legacy_feed_data = json.dumps(self.legacy_feed).encode()
         self.ios_feed = dict(schema=1, platform='ios', channel='testing', build=139, version='1.0.0',
                              minBuild=0, critical=False, notes=dict(ru='Текст', en='Text'),
                              testflight=site.IOS_TESTFLIGHT)
@@ -36,6 +38,8 @@ class SiteTests(unittest.TestCase):
             return self.catalog_data
         if name == 'updates/ios-testing.json':
             return self.ios_feed_data
+        if name == 'updates/android-legacy-testing.json':
+            return self.legacy_feed_data
         return self.feed_data if name == 'updates/android-testing.json' else self.data
 
     def test_exact_successful_main_push_required(self):
@@ -55,7 +59,7 @@ class SiteTests(unittest.TestCase):
         self.assertFalse((self.root / 'current/manifest.json').exists())
         self.assertEqual((self.root / 'current/updates/android-testing.json').read_bytes(), self.feed_data)
         self.assertEqual((self.root / 'current/updates/ios-testing.json').read_bytes(), self.ios_feed_data)
-        self.assertFalse((self.root / 'current/updates/android-legacy-testing.json').exists())
+        self.assertEqual((self.root / 'current/updates/android-legacy-testing.json').read_bytes(), self.legacy_feed_data)
         self.assertFalse((self.root / 'current/updates/windows-testing.json').exists())
 
     def test_failed_download_preserves_previous(self):
@@ -93,6 +97,16 @@ class SiteTests(unittest.TestCase):
             with self.assertRaises(ValueError):site.validate_android_feed(json.dumps(dict(self.feed,**{key:value})).encode())
         with self.assertRaises(ValueError):site.validate_android_feed(b' '*65537)
 
+    def test_legacy_feed_validation(self):
+        site.validate_android_feed(self.legacy_feed_data, legacy=True)
+        repo = Path(__file__).resolve().parent.parent
+        site.validate_android_feed((repo / 'docs/updates/android-legacy-testing.json').read_bytes(), legacy=True)
+        for key, value in [('minSdk', 20), ('minSdk', 23), ('url', self.feed['url']), ('sha256', 'wrong')]:
+            with self.assertRaises(ValueError):site.validate_android_feed(json.dumps(dict(self.legacy_feed, **{key: value})).encode(), legacy=True)
+        # The feeds never change places: an old phone must not be offered the modern APK and the other way round.
+        with self.assertRaises(ValueError):site.validate_android_feed(self.legacy_feed_data)
+        with self.assertRaises(ValueError):site.validate_android_feed(self.feed_data, legacy=True)
+
     def test_invalid_feed_preserves_live_revision(self):
         site.publish(self.root,self.sha,self.entries,self.download)
         bad=json.dumps(dict(self.feed,minSdk=22)).encode()
@@ -108,7 +122,8 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(config.count('location = /updates/android-testing.json {'),1)
         self.assertEqual(config.count('location = /updates/ios-testing.json {'),1)
         self.assertIn('location ^~ /updates/ { return 404; }',config)
-        self.assertNotIn('location = /updates/android-legacy-testing.json',config)
+        self.assertEqual(config.count('location = /updates/android-legacy-testing.json {'),1)
+        self.assertNotIn('windows-testing',config)
 
     def test_ios_feed_validation(self):
         site.validate_ios_feed(self.ios_feed_data)

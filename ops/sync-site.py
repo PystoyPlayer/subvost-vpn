@@ -16,24 +16,27 @@ ROOT = Path('/var/lib/subvost-download-site')
 FILES = ('index.html', 'app.mjs', 'style.css', 'brand.png', 'icons/apple.svg',
          'icons/android.svg', 'icons/github.svg', 'icons/linux.svg', 'icons/NOTICE.txt',
          'lib/catalog.mjs', 'lib/selection.mjs', 'lib/mirror.mjs', 'lib/source-menu.mjs',
-         'updates/android-testing.json', 'updates/ios-testing.json', 'location-catalog-v2.json')
+         'updates/android-testing.json', 'updates/android-legacy-testing.json', 'updates/ios-testing.json', 'location-catalog-v2.json')
 LIMIT = 8 * 1024 * 1024
 IOS_TESTFLIGHT = 'https://testflight.apple.com/join/XPHxBArP'
 
 
-def validate_android_feed(data):
+def validate_android_feed(data, legacy=False):
+    """legacy: the separate feed of the Android 5.0-5.1 build (API 21) with its own APK."""
     if len(data) > 65536:
         raise ValueError('Android feed exceeds client size limit')
     feed = json.loads(data)
     if (feed.get('schema') != 1 or feed.get('platform') != 'android'
             or feed.get('channel') not in ('stable', 'testing')
             or type(feed.get('build')) is not int or not 1 <= feed['build'] <= 2100000000
-            or type(feed.get('minSdk')) is not int or not 23 <= feed['minSdk'] <= 1000
+            or type(feed.get('minSdk')) is not int or not (21 if legacy else 23) <= feed['minSdk'] <= 1000
             or type(feed.get('size')) is not int or not 1 <= feed['size'] <= 250000000
             or not re.fullmatch(r'[0-9A-Za-z.+-]{1,60}', feed.get('version', ''))
             or not re.fullmatch(r'[0-9a-f]{64}', feed.get('sha256', ''))
             or not re.fullmatch(r'https://github\.com/PystoyPlayer/subvost-vpn/releases/download/android-[A-Za-z0-9.+-]+/SubVost-VPN-Android-[A-Za-z0-9.+-]+\.apk', feed.get('url', ''))):
-        raise ValueError('Invalid modern Android feed')
+        raise ValueError('Invalid Android feed')
+    if ('/SubVost-VPN-Android-Legacy-' in feed['url']) != legacy or (legacy and feed['minSdk'] >= 23):
+        raise ValueError('Android feed of the other line')
 
 
 def validate_ios_feed(data):
@@ -181,6 +184,8 @@ def publish(root, sha, entries, download):
                 raise ValueError('Static file checksum mismatch: ' + name)
             if name == 'updates/android-testing.json':
                 validate_android_feed(data)
+            if name == 'updates/android-legacy-testing.json':
+                validate_android_feed(data, legacy=True)
             if name == 'updates/ios-testing.json':
                 validate_ios_feed(data)
             if name == 'location-catalog-v2.json':
