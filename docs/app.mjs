@@ -1,4 +1,4 @@
-import { buildCatalog, buildPublishedCatalog, selectBuild, RELEASES_URL } from './lib/catalog.mjs?v=20261018-helper76';
+import { buildCatalog, buildPublishedCatalog, selectBuild, RELEASES_URL } from './lib/catalog.mjs?v=20261229-mac-legacy';
 import { initialSelection, choose } from './lib/selection.mjs?v=20261109-apple-family';
 import { downloadChoice, MIRROR_ORIGIN } from './lib/mirror.mjs?v=20261215-android-mirror';
 

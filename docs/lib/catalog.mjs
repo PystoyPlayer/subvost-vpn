@@ -96,6 +96,8 @@ export function buildCatalog(releases) {
     for (const asset of Array.isArray(release.assets) ? release.assets : []) {
       const info = classifyAsset(asset.name);
       if (info?.os === 'macos' && (compareVersions(info.version, MACOS_RELEASE_CEILING) > 0 || WITHDRAWN_MACOS_VERSIONS.has(info.version))) continue;
+      // Legacy (macOS 11–12) up to 0.4.26 cannot connect (#260); a later build is offered again.
+      if (info?.os === 'macos' && info.variant === 'legacy' && compareVersions(info.version, '0.4.26') <= 0) continue;
       if (info?.os === 'windows' && compareVersions(info.version, WINDOWS_RELEASE_CEILING) > 0) continue;
       if (!info || !versionParts(info.version) || (platform && info.os !== platform) || compareVersions(info.version, release.tag_name) !== 0) continue;
       const expected = `${RELEASES_URL}/download/${release.tag_name}/${asset.name}`;

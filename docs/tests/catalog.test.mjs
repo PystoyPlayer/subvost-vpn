@@ -24,7 +24,7 @@ test('withdrawn Mac NE and unqualified successors cannot replace working helper 
   const old = release('0.4.26', ['arm64','x86_64'].flatMap(a => [mac('0.4.26',a),mac('0.4.26',a,true)]));
   const bad = ['1.0.0','1.0.1','1.0.2','1.0.3','1.0.4','1.0.5','1.0.6','1.0.14','1.0.15','1.0.17'].map(v => release(v,[mac(v)]));
   const selected = buildCatalog([...bad,old]);
-  assert.equal(selected.length,4);
+  assert.equal(selected.length,2); // Legacy 0.4.26 is withdrawn (#260).
   assert.ok(selected.every(b => b.version === '0.4.26' && b.releaseUrl.endsWith('/v0.4.26')));
 });
 test('helper 1.0.16 replaces modern only, with working beta fallback for any missing CPU', () => {
@@ -34,7 +34,7 @@ test('helper 1.0.16 replaces modern only, with working beta fallback for any mis
   const catalog=buildCatalog([newer,ne,old]);
   assert.equal(selectBuild(catalog,{os:'macos',arch:'arm64',variant:'modern',format:'dmg'}).version,'1.0.16');
   assert.equal(selectBuild(catalog,{os:'macos',arch:'x86_64',variant:'modern',format:'dmg'}).version,'0.4.26');
-  assert.ok(catalog.filter(b=>b.variant==='legacy').every(b=>b.version==='0.4.26'));
+  assert.equal(catalog.filter(b=>b.variant==='legacy').length,0);
 });
 test('SemVer prerelease order and build metadata do not depend on tag prefixes', () => {
   const sequence = ['1.0.0-alpha.1', '1.0.0-alpha.2', '1.0.0-alpha.10', '1.0.0-beta.1', '1.0.0-rc.1', '1.0.0', '1.0.1'];
@@ -81,7 +81,7 @@ test('platform tags coexist with old tags without mixing OS assets', () => {
   assert.equal(buildCatalog([{...tagged, tag_name:'macos-v0.6.0'}]).length, 0);
 });
 test('four mac variants remain separate', () => {
-  const catalog = buildCatalog([release('0.4.2', ['arm64', 'x86_64'].flatMap(arch => [mac('0.4.2', arch), mac('0.4.2', arch, true)]))]);
+  const catalog = buildCatalog([release('0.4.27', ['arm64', 'x86_64'].flatMap(arch => [mac('0.4.27', arch), mac('0.4.27', arch, true)]))]);
   assert.equal(catalog.length, 4);
   assert.ok(selectBuild(catalog, { os: 'macos', arch: 'x86_64', variant: 'legacy', format: 'dmg' }).name.includes('Legacy-x86_64'));
 });
