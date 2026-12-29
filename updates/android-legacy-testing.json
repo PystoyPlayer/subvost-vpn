@@ -2,14 +2,14 @@
   "schema": 1,
   "platform": "android",
   "channel": "stable",
-  "version": "1.1.7",
-  "build": 117,
+  "version": "1.1.8",
+  "build": 118,
   "notes": {
-    "ru": "В режиме обхода приложение проверяет связь сразу после включения экрана и само восстанавливает её, если она оборвалась, пока телефон спал. Обновление приложения ставится надёжнее. Исправления и улучшения стабильности.",
-    "en": "In bypass mode, the app checks the connection as soon as the screen comes on and restores it if it dropped while the phone was asleep. More reliable app updates. Fixes and stability improvements."
+    "ru": "Повторное подключение больше не зависает до перезапуска приложения.",
+    "en": "Reconnecting no longer hangs until you restart the app."
   },
-  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.7/SubVost-VPN-Android-Legacy-1.1.7.apk",
+  "url": "https://github.com/PystoyPlayer/subvost-vpn/releases/download/android-v1.1.8/SubVost-VPN-Android-Legacy-1.1.8.apk",
   "minSdk": 21,
-  "size": 35016501,
-  "sha256": "2a0f91320a3fe5703b052d96ade161e2a18cf3890c168fa07482ff6abff8e384"
+  "size": 35016266,
+  "sha256": "df605d6e04b8eedd3edbf6bcddab424e4ea579aaa077f9710067665aff53e28b"
 }
