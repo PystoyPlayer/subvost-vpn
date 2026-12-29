@@ -49,7 +49,8 @@ for (const arch of ['arm64', 'x86_64']) {
 }
 test('Android 5 keeps its build', async t => {
   const get = await open(t, '#android/legacy');
-  assert.equal(get('download').href, `${RELEASES_URL}/download/android-v1.1.7/SubVost-VPN-Android-Legacy-1.1.7.apk`);
+  const { version } = JSON.parse(readFileSync(new URL('../updates/android-legacy-testing.json', import.meta.url), 'utf8'));
+  assert.equal(get('download').href, `${RELEASES_URL}/download/android-v${version}/SubVost-VPN-Android-Legacy-${version}.apk`);
 });
 test('a Legacy build newer than 0.4.26 is offered again', () => {
   const tag = 'v0.4.27', name = 'SubVost-VPN-macOS-Legacy-arm64-0.4.27.dmg';
